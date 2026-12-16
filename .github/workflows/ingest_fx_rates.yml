@@ -1,0 +1,28 @@
+name: Fetch FX Reference Rates
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull FX JSON snapshot
+        run: |
+          DAY_PATH=$(date -u +%Y/%m/%d)
+          STAMP=$(date -u +%Y%m%d_%H%M)
+          mkdir -p "data/raw/${DAY_PATH}"
+          curl -fsSL \
+            "https://frankfurter.dev" \
+            -o "data/raw/${DAY_PATH}/fx_${STAMP}.json"
+      - name: Commit snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@github.com"
+          git add data/raw/
+          git diff --cached --quiet || git commit -m "Add FX snapshot"
+          git push
