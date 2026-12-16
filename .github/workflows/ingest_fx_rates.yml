@@ -26,3 +26,4 @@ jobs:
           git add data/raw/
           git diff --cached --quiet || git commit -m "Add FX snapshot"
           git push
+
