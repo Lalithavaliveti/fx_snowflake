@@ -22,6 +22,9 @@ fx_snow/
 ├── .github/
 │   └── workflows/
 │       └── ingest_fx_rates.yml
+|--- assets
+|    |__s1.png
+|    |__s2.png
 ├── data/
 │   └── raw/
 │       └── YYYY/MM/DD/
@@ -49,3 +52,6 @@ fx_snow/
 • Git integration prefix and secret scoping: Matching API_ALLOWED_PREFIXES (https://github.com), ORIGIN (https://github.com), and ALLOWED_AUTHENTICATION_SECRETS on GIT_GITHUB_API_INT resolves clone and credential errors.
 • Code isolation and secret hygiene: SQL scripts and Streamlit code live under sql/ and streamlit/ (separate from data/raw/ so PATTERN = '.*\.json' skips them), with token placeholders committed instead of live secrets.
 ```
+## Dashboard Preview
+
+FX Rate Tracker Streamlit Dashboard (assets/s1.png,s2.png)
